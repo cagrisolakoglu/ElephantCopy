@@ -139,6 +139,10 @@ final class PickerPanel: NSPanel, NSTableViewDataSource, NSTableViewDelegate, NS
             let imageView = NSImageView(image: NSImage(byReferencing: history.imageURL(name)))
             imageView.imageScaling = .scaleProportionallyDown
             imageView.imageAlignment = .alignLeft
+            imageView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+            imageView.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
+            imageView.heightAnchor.constraint(equalToConstant: 56).isActive = true
+            imageView.widthAnchor.constraint(lessThanOrEqualToConstant: 240).isActive = true
             let stack = NSStackView(views: [NSTextField(labelWithString: number), imageView])
             stack.alignment = .centerY
             return stack
